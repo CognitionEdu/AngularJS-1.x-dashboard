@@ -1,0 +1,63 @@
+<div class="dashboard-container" #dashboardContainer>
+  <!-- Toolbar -->
+  <div class="dashboard-toolbar" *ngIf="!options.hideToolbar">
+    <div class="btn-toolbar" role="toolbar">
+      <div class="btn-group" role="group" *ngIf="options.widgetButtons">
+        <button 
+          type="button" 
+          [class]="'btn ' + options.toolbarButtonClass"
+          *ngFor="let widgetDef of getAvailableWidgetDefs()"
+          (click)="addWidget(widgetDef)"
+          [title]="widgetDef.description || 'Add ' + widgetDef.title">
+          <i class="fa fa-plus-circle"></i>
+          {{ widgetDef.title || widgetDef.name }}
+        </button>
+      </div>
+      
+      <div class="btn-group pull-right" role="group">
+        <button 
+          type="button" 
+          [class]="'btn ' + options.toolbarButtonClass"
+          (click)="saveDashboard()"
+          title="Save Dashboard">
+          <i class="fa fa-save"></i>
+          Save
+        </button>
+        <button 
+          type="button" 
+          [class]="'btn ' + options.toolbarButtonClass"
+          (click)="loadDashboard()"
+          title="Load Dashboard">
+          <i class="fa fa-folder-open"></i>
+          Load
+        </button>
+        <button 
+          type="button" 
+          [class]="'btn ' + options.toolbarButtonClass"
+          (click)="clear()"
+          title="Clear Dashboard">
+          <i class="fa fa-trash"></i>
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div 
+    class="dashboard-content"
+    cdkDropList
+    (cdkDropListDropped)="onWidgetDrop($event)">
+    
+    <ng-dashboard-widget
+      *ngFor="let widget of widgets; trackBy: trackByWidget"
+      [widget]="widget"
+      [options]="options"
+      cdkDrag
+      cdkDragHandle=".widget-header"
+      (removeWidget)="removeWidget($event)"
+      (openSettings)="openWidgetSettings($event)"
+      (widgetResized)="emitWidgetChanged()">
+    </ng-dashboard-widget>
+  </div>
+</div>

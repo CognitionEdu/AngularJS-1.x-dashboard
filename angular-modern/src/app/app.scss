@@ -1,0 +1,91 @@
+.demo-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.demo-header {
+  text-align: center;
+  margin-bottom: 30px;
+  
+  h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+.demo-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Bootstrap-like button styles for compatibility
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.42857143;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-decoration: none;
+  
+  &.btn-primary {
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+    
+    &:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+    }
+  }
+  
+  &.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 3px;
+  }
+}
+
+.btn-toolbar {
+  margin-left: -5px;
+  
+  .btn-group {
+    float: left;
+    margin-left: 5px;
+    
+    &.pull-right {
+      float: right;
+    }
+  }
+}
+
+// FontAwesome icon fallbacks
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  &.fa-plus-circle:before { content: "⊕"; }
+  &.fa-save:before { content: "💾"; }
+  &.fa-folder-open:before { content: "📁"; }
+  &.fa-trash:before { content: "🗑"; }
+  &.fa-cog:before { content: "⚙"; }
+  &.fa-times:before { content: "✕"; }
+}

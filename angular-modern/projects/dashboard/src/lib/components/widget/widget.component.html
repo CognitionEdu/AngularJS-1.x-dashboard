@@ -1,0 +1,57 @@
+<div 
+  class="widget" 
+  #widgetElement
+  [class.widget-resizable]="widget.definition.resizable">
+  
+  <!-- Widget Header -->
+  <div class="widget-header">
+    <div class="widget-title-container">
+      <span 
+        class="widget-title"
+        *ngIf="!isEditingTitle"
+        (dblclick)="startEditTitle()">
+        {{ widget.title }}
+      </span>
+      
+      <input 
+        type="text"
+        class="widget-title-input"
+        *ngIf="isEditingTitle"
+        [(ngModel)]="editableTitle"
+        (blur)="saveTitle()"
+        (keydown)="onTitleKeydown($event)"
+        #titleInput>
+    </div>
+    
+    <div class="widget-controls">
+      <button 
+        type="button"
+        class="btn btn-xs btn-default widget-control-btn"
+        *ngIf="!options.hideWidgetSettings"
+        (click)="onOpenSettings()"
+        title="Widget Settings">
+        <i class="fa fa-cog"></i>
+      </button>
+      
+      <button 
+        type="button"
+        class="btn btn-xs btn-danger widget-control-btn"
+        *ngIf="!options.hideWidgetClose"
+        (click)="onRemoveWidget()"
+        title="Remove Widget">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Widget Content -->
+  <div class="widget-content" #widgetContent>
+    <!-- Dynamic widget content will be inserted here -->
+    <!-- For now, showing a placeholder -->
+    <div class="widget-placeholder">
+      <h4>{{ widget.definition.title || widget.definition.name }}</h4>
+      <p>{{ widget.definition.description || 'Widget content goes here' }}</p>
+      <small>Widget Type: {{ widget.name }}</small>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.widget-settings-modal {
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.settings-form {
+  padding: 16px 0;
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}
+
+.widget-info {
+  background-color: #f5f5f5;
+  padding: 12px;
+  border-radius: 4px;
+  margin-top: 16px;
+  
+  p {
+    margin: 4px 0;
+    font-size: 14px;
+    
+    strong {
+      font-weight: 500;
+    }
+  }
+}
+
+mat-dialog-actions {
+  padding: 16px 0 0 0;
+  margin: 0;
+  
+  button {
+    margin-left: 8px;
+  }
+}

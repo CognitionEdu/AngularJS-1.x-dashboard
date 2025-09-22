@@ -1,0 +1,26 @@
+<div class="widget-settings-modal">
+  <h2 mat-dialog-title>Widget Settings</h2>
+  
+  <mat-dialog-content>
+    <div class="settings-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Widget Title</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="settingsForm.title"
+          placeholder="Enter widget title">
+      </mat-form-field>
+      
+      <!-- Additional settings can be added here based on widget type -->
+      <div class="widget-info">
+        <p><strong>Widget Type:</strong> {{ widget.name }}</p>
+        <p><strong>Description:</strong> {{ widget.definition.description || 'No description available' }}</p>
+      </div>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()">Save</button>
+  </mat-dialog-actions>
+</div>
